@@ -10,6 +10,7 @@ Transcriber webui for Google Colab — run [Qwen3-ASR-1.7B](https://huggingface.
 - **One-click Colab setup** — runs on the free T4 GPU tier
 - **Public Gradio URL** — accessible from any device via a share link
 - **Optimized for Colab** — float16 precision, FlashAttention 2, memory-safe batch size
+- **Supports common audio & video formats** — upload .m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv files
 
 ## Quick Start
 
