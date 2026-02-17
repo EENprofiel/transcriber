@@ -115,7 +115,6 @@ def _parse_audio_any(audio: Any) -> Union[str, Tuple[np.ndarray, int]]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="custom_demo",
         description=(
             "Launch a Gradio demo for Qwen3 ASR with extended file type support.\n\n"
             f"This custom demo supports common audio formats including:\n"
