@@ -143,7 +143,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="0",
         help=(
             "Set CUDA_VISIBLE_DEVICES for the demo process (default: 0). "
-            "Use e.g. '0' or '1'"
+            "Use e.g. '0' or '1'."
         ),
     )
 
@@ -514,7 +514,7 @@ def main(argv=None) -> int:
         server_name=args.ip,
         server_port=args.port,
         share=args.share,
-        ssl_verify=True if args.ssl_verify else False,
+        ssl_verify=args.ssl_verify,
     )
     if args.ssl_certfile is not None:
         launch_kwargs["ssl_certfile"] = args.ssl_certfile
