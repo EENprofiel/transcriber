@@ -19,8 +19,8 @@ from qwen_asr import Qwen3ASRModel
 from scipy.io.wavfile import write as wav_write
 
 
-# Supported audio and video file formats
-SUPPORTED_FORMATS = ".m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv"
+# Supported audio and video file formats (display string)
+SUPPORTED_FILE_EXTENSIONS = ".m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv"
 
 
 def _title_case_display(s: str) -> str:
@@ -119,7 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "Launch a Gradio demo for Qwen3 ASR with extended file type support.\n\n"
             f"This custom demo supports common audio formats including:\n"
-            f"  {SUPPORTED_FORMATS}\n\n"
+            f"  {SUPPORTED_FILE_EXTENSIONS}\n\n"
             "Examples:\n"
             "  python custom_demo.py --asr-checkpoint Qwen/Qwen3-ASR-1.7B\n"
             "  python custom_demo.py --backend vllm --cuda-visible-devices 0\n"
@@ -354,7 +354,7 @@ def build_demo(
 **ASR Checkpoint:** `{asr_ckpt}`  
 **Forced Aligner:** `{aligner_ckpt if aligner_ckpt else "(none)"}`  
 
-**Supported File Types:** {SUPPORTED_FORMATS}
+**Supported File Types:** {SUPPORTED_FILE_EXTENSIONS}
 """
         )
 
@@ -363,7 +363,7 @@ def build_demo(
                 # Extended file type support for audio uploads
                 # Gradio's Audio component accepts common audio and video formats
                 audio_in = gr.Audio(
-                    label=f"Audio Input (上传音频) - Supports: {SUPPORTED_FORMATS}", 
+                    label=f"Audio Input (上传音频) - Supports: {SUPPORTED_FILE_EXTENSIONS}", 
                     type="numpy",
                     sources=["upload", "microphone"],
                 )
