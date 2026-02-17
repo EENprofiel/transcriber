@@ -19,6 +19,10 @@ from qwen_asr import Qwen3ASRModel
 from scipy.io.wavfile import write as wav_write
 
 
+# Supported audio and video file formats
+SUPPORTED_FORMATS = ".m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv"
+
+
 def _title_case_display(s: str) -> str:
     s = (s or "").strip()
     s = s.replace("_", " ")
@@ -111,11 +115,11 @@ def _parse_audio_any(audio: Any) -> Union[str, Tuple[np.ndarray, int]]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="custom-demo",
+        prog="custom_demo",
         description=(
             "Launch a Gradio demo for Qwen3 ASR with extended file type support.\n\n"
-            "This custom demo supports common audio formats including:\n"
-            "  .m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv\n\n"
+            f"This custom demo supports common audio formats including:\n"
+            f"  {SUPPORTED_FORMATS}\n\n"
             "Examples:\n"
             "  python custom_demo.py --asr-checkpoint Qwen/Qwen3-ASR-1.7B\n"
             "  python custom_demo.py --backend vllm --cuda-visible-devices 0\n"
@@ -182,7 +186,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--ssl-verify",
         action="store_true",
-        default=True,
         help="Whether to verify SSL certificate (default: enabled).",
     )
 
@@ -351,7 +354,7 @@ def build_demo(
 **ASR Checkpoint:** `{asr_ckpt}`  
 **Forced Aligner:** `{aligner_ckpt if aligner_ckpt else "(none)"}`  
 
-**Supported File Types:** .m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv
+**Supported File Types:** {SUPPORTED_FORMATS}
 """
         )
 
@@ -359,9 +362,8 @@ def build_demo(
             with gr.Column(scale=2):
                 # Extended file type support for audio uploads
                 # Gradio's Audio component accepts common audio and video formats
-                # including: .m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv
                 audio_in = gr.Audio(
-                    label="Audio Input (上传音频) - Supports: .m4a, .mp3, .wav, .flac, .ogg, .aac, .wma, .mp4, .webm, .mkv", 
+                    label=f"Audio Input (上传音频) - Supports: {SUPPORTED_FORMATS}", 
                     type="numpy",
                     sources=["upload", "microphone"],
                 )
