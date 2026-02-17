@@ -14,7 +14,7 @@ Transcriber webui for Google Colab — run [Qwen3-ASR-1.7B](https://huggingface.
 ## Quick Start
 
 1. Click the **Open in Colab** badge above.
-2. In Colab go to **Runtime → Change runtime type → GPU** (T4 recommended).
+2. In Colab, go to **Runtime → Change runtime type → GPU** (T4 recommended).
 3. Run all cells. The last cell starts the Gradio demo and prints a public URL.
 4. Open the public URL to upload audio and transcribe.
 
